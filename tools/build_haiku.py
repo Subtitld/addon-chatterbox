@@ -9,7 +9,7 @@ runs on HaikuPorts' Python. The zip holds, under the folder the manifest's
     bin/chatterbox-addon shell launcher (the manifest's executable)
     bin/boot.py         puts app/ and lib/ on sys.path, calls main()
     bin/app/            this add-on's own package
-    bin/lib/            pure-Python wheels from haiku/requirements.txt (none yet)
+    bin/lib/            pure-Python wheels from haiku/requirements.txt (num2words)
 
 plus manifest.json, LICENSE and README.md at the root, as on the other
 platforms. Everything else the add-on imports comes from Haiku packages the

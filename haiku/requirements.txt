@@ -1,0 +1,3 @@
+# Pure-Python wheels for the Haiku zip (tools/build_haiku.py). num2words needs
+# docopt only for its command line, which the add-on never runs.
+num2words==0.5.14

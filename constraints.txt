@@ -9,3 +9,5 @@ numpy==2.5.4
 flatbuffers==25.12.19
 protobuf==7.36.2
 packaging==26.3
+num2words==0.5.14
+docopt==0.6.2

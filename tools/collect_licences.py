@@ -81,7 +81,11 @@ _COMPILED = [(re.compile(pattern), notice, component, source) for pattern, notic
 LGPL_BY_NAME = [(re.compile(r'^libquadmath[-.]'), 'libquadmath')]
 
 # Copyleft distributions that may ship, and why that is fine.
-COPYLEFT_OK: dict[str, str] = {}
+COPYLEFT_OK: dict[str, str] = {
+    # LGPL-2.1: pure Python, collected as plain .py files in _internal/num2words/ (pyinstaller.spec), not
+    # compiled into the archive, so it can be read, changed and replaced in place as the licence asks.
+    'num2words': 'LGPL-2.1, shipped as replaceable source files',
+}
 _COPYLEFT = re.compile(r'\b(L?GPL|AGPL|MPL|EPL|CDDL|EUPL)|General Public|Mozilla Public', re.I)
 _COPYLEFT_EXCEPTION = re.compile(r'exception', re.I)
 

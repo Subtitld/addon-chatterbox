@@ -27,6 +27,8 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
+from .numbers import normalize_numbers
+
 # The Multilingual export's text embedding has 2352 rows (the first
 # checkpoint's vocabulary); its tokenizer.json lists a later, larger one.
 MTL_TEXT_VOCAB = 2352
@@ -70,7 +72,9 @@ def korean_normalize(text: str) -> str:
 
 
 def prepare_multilingual(text: str, language: str) -> str:
-    """What upstream's MTLTokenizer.encode does before the BPE itself."""
+    """What upstream's MTLTokenizer.encode does before the BPE itself, with
+    the numbers spelled out first (numbers.py)."""
+    text = normalize_numbers(text, language)
     text = unicodedata.normalize('NFKD', punc_norm(text, multilingual=True).lower())
     if language == 'ko':
         text = korean_normalize(text)

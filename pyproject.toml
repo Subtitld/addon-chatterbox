@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "subtitld-addon-chatterbox"
-version = "26.11.1"
+version = "26.12.1"
 description = "Subtitld add-on: offline voice-cloning text-to-speech with Chatterbox Multilingual and Turbo"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -17,6 +17,7 @@ requires-python = ">=3.10"
 dependencies = [
     "onnxruntime==1.31.0",
     "numpy>=1.26,<3",  # constraints.txt pins the release build
+    "num2words==0.5.14",
 ]
 
 [project.optional-dependencies]
