@@ -633,7 +633,10 @@ def _self_test() -> int:
     level = dsp.loudness(tone, 24000)
     # The GPT-2 pattern is built from the Unicode database the bundle carries.
     words = chatterbox_text._gpt2_pattern().findall("It's 3 o'clock [laugh]")
-    ok = bool(np.allclose(doubled, 2)) and not missing and -24 < level < -22 and len(words) == 9
+    # num2words and decimal are in the bundle.
+    spelled = chatterbox_text.normalize_numbers('46', 'pt')
+    ok = (bool(np.allclose(doubled, 2)) and not missing and -24 < level < -22 and len(words) == 9
+          and spelled == 'quarenta e seis')
     report = {
         'ok': ok,
         'version': ADDON_VERSION,
@@ -643,6 +646,7 @@ def _self_test() -> int:
         'missing_presets': missing,
         'pins': len(pins()),
         'prepared': chatterbox_text.prepare_multilingual('Żółć, olá', 'pl'),
+        'numbers': spelled,
         'loudness_440hz': round(level, 2),
         'openssl': ssl.OPENSSL_VERSION,
         'sha256': hashlib.sha256(b'').hexdigest()[:8],

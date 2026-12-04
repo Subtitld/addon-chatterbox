@@ -5,7 +5,7 @@ Copyright 2026 Subtitld contributors
 SPDX-License-Identifier: Apache-2.0
 
 Produces `dist/chatterbox-addon/` (launcher + `_internal/`): ONNX Runtime, numpy,
-the add-on and its preset voice clips. The models are not in it; each
+num2words, the add-on and its preset voice clips. The models are not in it; each
 downloads on its first line. The release step copies the folder to `bin/` inside the
 archive, next to manifest.json.
 
@@ -97,10 +97,13 @@ a = Analysis(
     datas=datas,
     # Imported inside functions, so the handshake does not wait for numpy.
     hiddenimports=['chatterbox_addon.engine', 'chatterbox_addon.dsp', 'chatterbox_addon.text',
-                   'chatterbox_addon.onnxdata'],
+                   'chatterbox_addon.onnxdata', 'chatterbox_addon.numbers', 'num2words'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
+    # num2words is LGPL-2.1: its modules stay readable, replaceable .py files
+    # in _internal/num2words/ instead of entering the archive.
+    module_collection_mode={'num2words': 'py'},
     excludes=[
         # ONNX Runtime's optional parts: training, the converters and tools,
         # and what only they import. Inference needs none of it.
@@ -113,9 +116,9 @@ a = Analysis(
         # Standard modules the add-on never calls, reached only through
         # optional imports. Each would bring a native library, and with it a
         # licence to ship. ssl and hashlib stay: the model downloads over
-        # HTTPS and is checked by sha256.
+        # HTTPS and is checked by sha256. decimal stays: num2words reads
+        # numbers with it.
         'bz2', '_bz2', 'lzma', '_lzma', 'compression', '_zstd',
-        'decimal', '_decimal', '_pydecimal',
         # GPL (readline) and ncurses: for interactive terminals, which the
         # add-on never has.
         'readline', 'curses', '_curses', '_curses_panel',

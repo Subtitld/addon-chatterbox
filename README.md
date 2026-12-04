@@ -32,6 +32,21 @@ add-on does not offer: upstream adds Hebrew's vowel points with a separate
 model and turns Japanese kanji into kana with pykakasi (GPL), and Chinese
 came out garbled in our test of the ONNX export.
 
+## Numbers
+
+The Multilingual model reads digits badly: "46" in a Portuguese line came out
+as mumbling. So the add-on spells numbers out in the line's language first,
+with [num2words](https://github.com/savoirfairelinux/num2words): "Ela tem 46
+anos" is spoken as "Ela tem quarenta e seis anos". It reads thousands
+separators and decimal marks as each language writes them (`1.234,56` in
+Portuguese, `1,234.56` in English), minus signs, percentages and ordinals
+(`1º`, `2ª`, `3rd`, `1er`). Numbers glued to letters (`MP3`, `4K`) stay as
+they are. Portuguese is spelled the Brazilian way (*dezesseis*).
+
+Greek, Hindi, Malay and Swahili have no num2words speller and keep their
+digits. Grammatical gender (*duas pessoas*), currency symbols and times are
+not handled yet.
+
 ## Voices
 
 | Voice | What it clones |
@@ -110,6 +125,7 @@ of them poorly, and none of them by ear.
 | What | Size | Licence | Source |
 |------|------|---------|--------|
 | Add-on, ONNX Runtime, numpy (bundled) | see the release | Apache-2.0; MIT; BSD-3-Clause | this repository, PyPI |
+| num2words (bundled, as plain `.py` files) | under 1 MB | LGPL-2.1 | PyPI |
 | Preset voice clips (bundled) | about 4 MB | public domain; CC-BY-4.0 | LibriVox, LibriTTS-R |
 | Multilingual (downloaded) | 1,015 MB + Turbo's decoder, 249 MB | MIT | [onnx-community/chatterbox-multilingual-ONNX](https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX) |
 | Turbo (downloaded) | 725 MB | MIT | [ResembleAI/chatterbox-turbo-ONNX](https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX) |
