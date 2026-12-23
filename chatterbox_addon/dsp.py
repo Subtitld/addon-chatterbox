@@ -24,6 +24,9 @@ import numpy as np
 MAX_SECONDS = 10.0
 MIN_SECONDS = 6.0
 LOOP_GAP_SECONDS = 0.3
+# A speaker's only line may be a single word: looped, 0.4 s of speech still
+# gives clear words in a voice like theirs. Less than this is hardly a syllable.
+SHORTEST_SECONDS = 0.3
 TARGET_LUFS = -27.0
 
 

@@ -66,6 +66,8 @@ are LibriVox audiobook readers, whose recordings are in the public domain
 A good clip to clone is 5 to 20 seconds of one person speaking, with no music
 or other voices. The add-on uses the first 10 seconds, cut at a pause, and
 repeats a clip shorter than 6 seconds: Turbo babbles with less than 5.
+A single word is enough when it is all the speaker says (0.3 seconds at least),
+though the voice is then less close to theirs.
 
 ## Options
 

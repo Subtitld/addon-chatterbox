@@ -146,3 +146,21 @@ def test_a_stuck_line_is_tried_again(multilingual, monkeypatch):
     _check_speech(multilingual.synthesize('We have to leave before sunrise.', _preset_reference(multilingual),
                                           language='en', seed=2))
     assert len(attempts) == 2
+
+
+@pytest.mark.parametrize('name', ['multilingual', 'turbo'])
+@pytest.mark.parametrize('seconds', [0.35, 0.7])
+def test_a_one_word_clip_is_enough(name, seconds, request, tmp_path):
+    """A speaker whose only line is a single word can still be cloned."""
+    model = request.getfixturevalue(name)
+    samples, rate = audio.read_wav(voices.clip_path(voices.presets()[0]))
+    clip = tmp_path / 'word.wav'
+    audio.write_wav(clip, samples[rate // 2:rate // 2 + int(seconds * rate)], rate)
+    _check_speech(model.synthesize('We have to leave before sunrise.', addon._reference(model, str(clip)), seed=1))
+
+
+def test_a_clip_with_no_room_for_a_word_is_refused(tmp_path):
+    clip = tmp_path / 'click.wav'
+    audio.write_wav(clip, np.zeros(1600, dtype=np.float32), 16000)
+    with pytest.raises(addon._AddonError, match='only 0.10 seconds'):
+        addon._reference(engine.Multilingual.__new__(engine.Multilingual), str(clip))

@@ -360,9 +360,10 @@ def _reference(model, path: str):
     if key in _references:
         return _references[key]
     samples, rate = _read_reference(path)
-    if len(samples) < rate * 1.0:
-        raise _AddonError(ERR_BAD_PARAMS, 'The reference clip is shorter than a second; '
-                                          'Chatterbox needs 5 to 20 seconds of one person speaking.')
+    if len(samples) < rate * dsp.SHORTEST_SECONDS:
+        raise _AddonError(ERR_BAD_PARAMS, f'The reference clip is only {len(samples) / rate:.2f} seconds long; '
+                                          f'Chatterbox needs at least {dsp.SHORTEST_SECONDS:g} seconds of speech, '
+                                          'and 5 to 20 seconds give the closest voice.')
     prepared = model.prepare_reference(dsp.resample(samples, rate, engine.SAMPLE_RATE))
     while len(_references) >= 16:
         _references.pop(next(iter(_references)))
