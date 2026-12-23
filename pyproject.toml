@@ -22,7 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 build = ["pyinstaller>=6.10"]
-dev = ["pytest>=7.4", "tokenizers>=0.20"]  # tokenizers: only for the parity tests
+dev = ["pytest>=7.4", "tokenizers>=0.20,<1"]  # tokenizers: only for the parity tests; 1.0 has no Tokenizer.encode
 
 [project.scripts]
 chatterbox-addon = "chatterbox_addon.__main__:main"
